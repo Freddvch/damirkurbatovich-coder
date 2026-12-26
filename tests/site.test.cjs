@@ -39,6 +39,8 @@ test('Главная работает с диска и открывает чет
 test('Меню и контакты на узком экране', async () => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(home);
+  const cta = page.locator('.contact-link');
+  assert.ok(await cta.evaluate(a => a.offsetHeight < 45), 'Контакт в одну строку');
   for (const [label, slug] of [['Резюме','resume'], ['Услуги','services'], ['Материалы','materials'], ['Связаться','contact'], ['Главная','']]) {
     const link = page.locator('header').getByRole('link', {name: label, exact: true, includeHidden: true});
     if (!await link.isVisible()) await button('Меню').click();
@@ -48,6 +50,72 @@ test('Меню и контакты на узком экране', async () => {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await page.locator('a[href="https://t.me/vxidov"]').count());
   }
+});
+
+test('Студент может заменить данные, убрать списки и добавить внешний проект', async () => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.route('**/student.js', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `
+      const student = {
+        firstName: 'Александра', lastName: 'Александрова-Михайлова',
+        telegram: '', email: 'alexandra@example.org', role: 'Студент',
+        headline: 'Разрабатываю интерфейсы', intro: 'Учусь на первом курсе',
+        city: 'Томск', about: 'Изучаю вёрстку', approach: '', contactPrompt: '',
+        projects: [{ title: 'Визитка', description: 'Сайт', image: 'assets/images/cafe.webp',
+                     link: 'https://example.org/' }],
+        services: [], materials: [], education: [], skills: [],
+      };
+    `,
+  }));
+  await page.goto(home);
+  assert.match(await page.title(), /Александра/);
+  assert.equal(await page.locator('#projects a').getAttribute('href'), 'https://example.org/');
+  assert.ok(await page.getByText('Изучаю вёрстку').isVisible());
+  assert.equal(await page.locator('a[href^="https://t.me/"]').count(), 0);
+  assert.ok(await page.locator('a[href="mailto:alexandra@example.org"]').isVisible());
+  assert.ok(await page.getByRole('heading', {name:'Чем могу помочь'}).count() === 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.goto(new URL('services/index.html', home).href);
+  assert.ok(await page.getByText('Пока нет услуг.').isVisible());
+  await page.goto(new URL('materials/index.html', home).href);
+  assert.ok(await page.getByText('Пока нет заметок.').isVisible());
+});
+
+test('Контакт можно скопировать даже без разрешения на буфер обмена', async () => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await page.goto(new URL('contact/index.html', home).href);
+  await button('Скопировать контакт').click();
+  assert.match(await page.getByRole('status').innerText(), /вручную.*@vxidov/);
+});
+
+test('Переход назад из демо, вперёд и на другое демо сохраняет список', async () => {
+  await page.goto(home);
+  await page.getByRole('link', {name: /Мастерская/}).first().click();
+  await dialog().getByLabel('Устройство и поломка').fill('Плеер');
+  await button('Принять заявку').click();
+  await page.goBack();
+  await dialog().waitFor({ state: 'hidden' });
+  await page.goForward();
+  await dialog().waitFor();
+  assert.match(await dialog().innerText(), /Плеер/);
+  await page.goto(home + '#cafe');
+  await dialog().getByLabel('Комментарий').waitFor();
+  await page.goto(home + '#projects');
+  await dialog().waitFor({ state: 'hidden' });
+});
+
+test('Материал открывается с клавиатуры, в режиме печати нет меню', async () => {
+  await page.goto(new URL('materials/index.html', home).href);
+  const first = page.locator('summary').first();
+  await first.focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await page.locator('article p').first().isVisible());
+  await page.goto(new URL('resume/index.html', home).href);
+  await page.emulateMedia({media: 'print'});
+  assert.ok(await page.locator('header').isHidden());
+  assert.ok(await page.getByRole('heading', {name:'Образование'}).isVisible());
+  assert.ok(await page.locator('main [data-contacts]').isVisible());
 });
 
 test('Мастерская показывает введённый текст и ведёт заказ до выдачи', async () => {

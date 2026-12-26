@@ -178,12 +178,15 @@ function displayProject() {
   modal.scrollTop = 0;
 }
 
-modal.querySelector('.square').addEventListener('click', () => modal.close());
-modal.addEventListener('close', () => {
-  if (!demos.has(location.hash)) return;
+function dismissProject(event) {
+  event.preventDefault();
+  modal.close();
   if (history.state?.fromProjects) history.back();
   else history.replaceState(null, '', location.href.split('#')[0]);
-});
+}
+
+modal.querySelector('.square').addEventListener('click', dismissProject);
+modal.addEventListener('cancel', dismissProject);
 
 document.querySelectorAll('#projects a').forEach(link => {
   link.addEventListener('click', event => {

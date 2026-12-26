@@ -81,23 +81,30 @@ function setProject(link, project) {
   }
 }
 
+function renderArticle(article, paragraphs) {
+  for (const text of paragraphs) {
+    const p = document.createElement('p');
+    p.textContent = text;
+    article.append(p);
+  }
+}
+
 function renderList(list) {
   const key = list.dataset.list;
+  if (!profile[key].length) {
+    const section = list.closest('[data-group], section');
+    if (section) section.hidden = true;
+    else list.textContent = list.dataset.empty;
+    return;
+  }
   const template = list.querySelector('template');
   for (const item of profile[key]) {
     const row = template.content.cloneNode(true);
     fillFields(row, typeof item === 'string' ? { text: item } : item);
     if (key === 'projects') setProject(row.querySelector('a'), item);
-    if (key === 'materials') {
-      for (const text of item.paragraphs) {
-        const p = document.createElement('p');
-        p.textContent = text;
-        row.querySelector('article').append(p);
-      }
-    }
+    if (key === 'materials') renderArticle(row.querySelector('article'), item.paragraphs);
     list.append(row);
   }
-  if (!profile[key].length) (list.closest('section') || list).hidden = true;
 }
 
 function renderContacts() {
@@ -118,15 +125,22 @@ function renderContacts() {
     if (!links.length) container.textContent = 'Контакты пока не указаны.';
   }
   const button = document.getElementById('copy');
-  if (!button) return;
-  button.hidden = !links.length;
+  if (button) setupCopyButton(button, links);
+}
+
+function setupCopyButton(button, links) {
+  if (!links.length) {
+    button.hidden = true;
+    return;
+  }
+  const contact = links[0][1];
   button.addEventListener('click', async () => {
     const status = document.querySelector('[role="status"]');
     try {
-      await navigator.clipboard.writeText(links[0][1]);
+      await navigator.clipboard.writeText(contact);
       status.textContent = 'Скопировано';
     } catch {
-      status.textContent = 'Скопируйте вручную — ' + links[0][1];
+      status.textContent = 'Скопируйте вручную — ' + contact;
     }
   });
 }
@@ -154,6 +168,7 @@ document.title = profile.name + ' — ' + (page === 'home' ? profile.role : docu
 renderLayout();
 fillFields(document, profile);
 document.querySelectorAll('[data-list]').forEach(renderList);
+if (!profile.projects.length) document.querySelector('a[href$="#projects"]')?.remove();
 renderContacts();
 drawIcons();
 setupMenu();

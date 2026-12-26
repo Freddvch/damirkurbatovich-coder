@@ -69,6 +69,8 @@ nav a:hover, nav [aria-current], .project:hover h3, .directions a:hover { color:
   line-height: 1.25;
 }
 .contact-link {
+  flex-shrink: 0;
+  white-space: nowrap;
   background: var(--ink);
   color: white;
   padding: 12px 21px;
@@ -113,13 +115,14 @@ nav a:hover, nav [aria-current], .project:hover h3, .directions a:hover { color:
   white-space: pre-line;
   margin: 16px 0 22px;
   font-size: clamp(3.5rem, 5.4vw, 5.1rem);
-  font-weight: 780;
-  line-height: 1.01;
-  letter-spacing: -.057em;
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -.043em;
   max-width: 57%;
 }
 .intro {
-  max-width: min(47%, 490px);
+  max-width: min(47%, 460px);
+  text-wrap: balance;
   font-size: clamp(1.05rem, 1.38vw, 1.25rem);
   letter-spacing: -.015em;
   color: #273352;
@@ -160,6 +163,7 @@ nav a:hover, nav [aria-current], .project:hover h3, .directions a:hover { color:
   gap: 9%;
 }
 .about h2 { margin-bottom: 24px; }
+.about:has([data-group][hidden]) { display: block; max-width: 64ch; }
 .directions a { padding-block: 16px; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 600; }
 .about .text-link, .inner > .text-link { margin-top: 26px; }
 .invite { background: var(--tint); padding-block: 54px; }
@@ -220,7 +224,7 @@ article { max-width: 65ch; margin: 0 0 30px calc(22% + 15px); }
   .bar nav.open { display: grid; gap: 0; }
   .bar nav a { padding: 12px 0; }
   .bar nav [aria-current]::after { display: none; }
-  .hero { min-height: 450px; padding-block: 42px 58px; background-position: 45% center; }
+  .hero { min-height: 430px; padding-block: 42px 58px; background-position: 53% center; }
   .hero .btn { min-height: 46px; font-size: 15px; padding: 12px 14px; gap: 6px; }
   .intro { font-size: 16px; max-width: 48%; }
   .hero .actions { gap: 12px; margin-top: 25px; }
@@ -234,7 +238,7 @@ article { max-width: 65ch; margin: 0 0 30px calc(22% + 15px); }
     position: relative;
     isolation: isolate;
     background: linear-gradient(#e9f8ff, #acdafa 57%);
-    padding-block: 36px min(68vw, 360px);
+    padding-block: 36px calc(min(68vw, 360px) + 18px);
     min-height: 0;
   }
   .hero::after {
@@ -243,7 +247,7 @@ article { max-width: 65ch; margin: 0 0 30px calc(22% + 15px); }
     inset: auto 0 0;
     height: min(68vw, 360px);
     background: url('../assets/images/rooftop.webp') right bottom / cover no-repeat;
-    mask-image: linear-gradient(transparent, black 13%);
+    mask-image: linear-gradient(transparent, black 16%);
     z-index: -1;
   }
   .hero h1 { max-width: none; font-size: clamp(2.3rem, 10.8vw, 3.8rem); margin-block: 13px 16px; }
