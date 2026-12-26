@@ -5,13 +5,14 @@ dialog {
   max-height: 90svh;
   padding: clamp(18px, 4vw, 32px);
   border: 2px solid var(--ink);
+  background: var(--paper);
   color: var(--ink);
   border-radius: 20px;
   box-shadow: 0 6px var(--ink);
   overscroll-behavior: contain;
   font-size: 16px;
 }
-dialog::backdrop { background: #101631a6; }
+dialog::backdrop { background: #11251ccc; }
 .demo-heading, dialog li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .demo-heading h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
 #demo-note { color: var(--secondary); font-size: 14px; margin: 8px 0 20px; }
@@ -22,12 +23,12 @@ dialog input {
   width: 100%;
   margin-top: 6px;
   padding: 11px 12px;
-  border: 1px solid #878fa9;
+  border: 1px solid #73776b;
   border-radius: 10px;
   font-weight: 450;
 }
 dialog .btn { min-height: 46px; padding: 12px; }
-dialog [role="status"] { color: var(--deep); }
+dialog [role="status"] { color: var(--board); }
 dialog [role="status"]:empty { display: none; }
 dialog fieldset { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; margin: 0; min-width: 0; }
 dialog legend { margin-bottom: 6px; padding: 0; }
@@ -41,16 +42,15 @@ dialog :is(li, fieldset) button {
   border-radius: 10px;
   padding: 9px 13px;
   font-weight: 600;
-  color: var(--deep);
+  color: var(--board);
   flex-shrink: 0;
   min-height: 44px;
 }
 dialog fieldset button { flex-grow: 1; }
-dialog fieldset button:disabled { text-decoration: line-through; color: var(--secondary); background: #f0f0f4; cursor: default; }
-dialog :is(li, fieldset) button:enabled:hover { outline: 2px solid var(--purple); }
-dialog button[aria-pressed="true"] { color: white; background: var(--purple); }
+dialog fieldset button:disabled { text-decoration: line-through; color: var(--secondary); background: #ebe8de; cursor: default; }
+dialog :is(li, fieldset) button:enabled:hover { outline: 2px solid var(--accent); }
+dialog button[aria-pressed="true"], .stars button:has(~ [aria-pressed="true"]) { color: white; background: var(--accent); }
 dialog .stars button { font-size: 26px; padding: 2px; line-height: 1; }
-.stars button:has(~ [aria-pressed="true"]) { color: white; background: var(--purple); }
 @media (max-width: 420px) {
   dialog li { flex-wrap: wrap; }
   dialog fieldset button { padding: 6px; }
