@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резюме</title>
+  <link rel="icon" href="../assets/images/mark.svg">
+  <link rel="stylesheet" href="../styles/site.css">
+  <script defer src="../content/student.js"></script>
+  <script defer src="../scripts/site.js"></script>
+</head>
+<body data-page="resume">
+  <header></header>
+  <main id="main">
+    <noscript>Для просмотра портфолио включите JavaScript в браузере.</noscript>
+    <div class="wrap inner">
+      <div class="resume-intro">
+        <div>
+          <h1 data-field="name"></h1>
+          <p class="lead"><span data-field="role"></span> из города <span data-field="city"></span></p>
+          <p data-field="about"></p>
+          <div class="contacts" data-contacts></div>
+          <button type="button" class="btn" id="print"><span data-icon="file"></span>Печать или PDF</button>
+        </div>
+        <img src="../assets/images/island.webp" width="1402" height="1122" alt="">
+      </div>
+      <section>
+        <h2>Навыки</h2>
+        <ul class="skills" data-list="skills"><template><li data-field="text"></li></template></ul>
+      </section>
+      <section>
+        <h2>Образование</h2>
+        <div data-list="education">
+          <template>
+            <div class="row"><h3 data-field="title"></h3><p data-field="description"></p></div>
+          </template>
+        </div>
+      </section>
+      <section>
+        <h2>Проекты</h2>
+        <div data-list="projects">
+          <template>
+            <a class="project row">
+              <h3><span data-field="title"></span><span data-icon="diagonal"></span></h3>
+              <p data-field="description"></p>
+            </a>
+          </template>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

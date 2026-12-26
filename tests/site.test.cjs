@@ -33,7 +33,7 @@ test('Главная работает с диска и открывает чет
   await dialog().waitFor();
   await page.keyboard.press('Escape');
   await dialog().waitFor({ state: 'hidden' });
-  assert.equal(new URL(page.url()).hash, '');
+  await page.waitForURL(home);
 });
 
 test('Меню и контакты на узком экране', async () => {

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Материалы</title>
+  <link rel="icon" href="../assets/images/mark.svg">
+  <link rel="stylesheet" href="../styles/site.css">
+  <script defer src="../content/student.js"></script>
+  <script defer src="../scripts/site.js"></script>
+</head>
+<body data-page="materials">
+  <header></header>
+  <main id="main">
+    <noscript>Для просмотра портфолио включите JavaScript в браузере.</noscript>
+    <div class="wrap inner">
+      <h1>Материалы</h1>
+      <p class="lead">Заметки о том, чему я учусь на своих проектах.</p>
+      <div data-list="materials">
+        <template>
+          <details>
+            <summary>
+              <span data-field="category"></span>
+              <strong data-field="title"></strong>
+              <span data-icon="plus"></span>
+            </summary>
+            <article></article>
+          </details>
+        </template>
+      </div>
+      <a href="../index.html#projects" class="text-link">К проектам <span data-icon="right"></span></a>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

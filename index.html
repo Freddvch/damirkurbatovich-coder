@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Портфолио</title>
+  <link rel="icon" href="assets/images/mark.svg">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/demos.css">
+  <script defer src="content/student.js"></script>
+  <script defer src="scripts/site.js"></script>
+  <script defer src="scripts/demos.js"></script>
+</head>
+<body data-page="home">
+  <header></header>
+  <main id="main">
+    <noscript>Для просмотра портфолио включите JavaScript в браузере.</noscript>
+    <section class="hero">
+      <div class="wrap">
+        <p class="hello"><img src="assets/images/wave.svg" width="30" height="30" alt="">Привет, я <span data-field="firstName"></span>!</p>
+        <h1 data-field="headline"></h1>
+        <p class="intro" data-field="intro"></p>
+        <div class="actions">
+          <a class="btn primary" href="contact/index.html">Обсудить задачу <span data-icon="diagonal"></span></a>
+          <a class="btn" href="resume/index.html"><span data-icon="file"></span>Резюме</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap projects" id="projects">
+      <div class="section-title">
+        <h2><img src="assets/images/folder.svg" width="40" height="34" alt="">Мои проекты</h2>
+        <p>Откройте проект, чтобы попробовать его в деле</p>
+      </div>
+      <div class="showcase" data-list="projects">
+        <template>
+          <a class="project">
+            <img class="cover" width="754" height="502" alt="">
+            <h3><span data-field="title"></span><span data-icon="diagonal"></span></h3>
+            <p data-field="description"></p>
+          </a>
+        </template>
+      </div>
+    </section>
+    <section class="wrap about">
+      <div>
+        <h2>Обо мне</h2>
+        <p data-field="about"></p>
+        <p data-field="approach"></p>
+        <a class="text-link" href="resume/index.html">Моё резюме <span data-icon="right"></span></a>
+      </div>
+      <div>
+        <h2>Чем могу помочь</h2>
+        <div class="directions" data-list="services">
+          <template>
+            <a href="services/index.html"><span data-field="title"></span><span data-icon="diagonal"></span></a>
+          </template>
+        </div>
+        <a class="text-link" href="services/index.html">Все услуги <span data-icon="right"></span></a>
+      </div>
+    </section>
+    <dialog aria-labelledby="demo-title" aria-describedby="demo-note">
+      <div class="demo-heading">
+        <h2 id="demo-title"></h2>
+        <button type="button" class="square" aria-label="Закрыть" data-icon="close" autofocus></button>
+      </div>
+      <p id="demo-note">Учебное демо. Данные остаются в этой вкладке до перезагрузки страницы.</p>
+      <div id="demo"></div>
+    </dialog>
+  </main>
+  <footer></footer>
+</body>
+</html>
